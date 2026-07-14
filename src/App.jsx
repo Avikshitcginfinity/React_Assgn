@@ -9,17 +9,17 @@ const skills = [
 ];
 
 function App() {
-  const [likes, setLikes] = useState(0);
-  const [showMore, setShowMore] = useState(false);
-  const [status, setStatus] = useState('Learning React!');
+  const [appreciationCount, setAppreciationCount] = useState(0);
+  const [isDetailsVisible, setIsDetailsVisible] = useState(false);
+  const [currentHeadline, setCurrentHeadline] = useState('Learning React!');
 
   useEffect(() => {
-    document.title = `Ada — ${likes} likes`;
-  }, [likes]);
+    document.title = `Ada — ${appreciationCount} likes`;
+  }, [appreciationCount]);
 
-  const handleLike = () => setLikes((count) => count + 1);
-  const handleToggle = () => setShowMore((value) => !value);
-  const handleStatusChange = (event) => setStatus(event.target.value);
+  const handleAppreciate = () => setAppreciationCount((count) => count + 1);
+  const handleDetailsToggle = () => setIsDetailsVisible((value) => !value);
+  const handleHeadlineChange = (event) => setCurrentHeadline(event.target.value);
 
   const skillList = useMemo(
     () => skills.map((skill) => <li key={skill.id}>{skill.name}</li>),
@@ -30,22 +30,24 @@ function App() {
     <div className="app-shell">
       <div className="card-container">
         <ProfileCard
-          name="Ada Lovelace"
-          bio="A tiny app builder who loves code, style, and learning new React tricks."
+          name="Avikshit Trivedi"
+          about="A tiny app builder who loves code, style, and learning new React tricks."
         >
-          <div className="status-editor">
-            <label htmlFor="status-input">Status</label>
+          <div className="headline-editor">
+            <label htmlFor="headline-input">Headline</label>
             <input
-              id="status-input"
+              id="headline-input"
               type="text"
-              value={status}
-              onChange={handleStatusChange}
-              placeholder="Type your status"
+              value={currentHeadline}
+              onChange={handleHeadlineChange}
+              placeholder="Type your headline"
             />
           </div>
 
-          <button className="like-button" type="button" onClick={handleLike}>
-            Like ({likes})
+          <p className="headline-preview">{currentHeadline}</p>
+
+          <button className="like-button" type="button" onClick={handleAppreciate}>
+            Appreciate ({appreciationCount})
           </button>
 
           <div className="skills-section">
@@ -53,11 +55,11 @@ function App() {
             <ul>{skillList}</ul>
           </div>
 
-          <button className="toggle-button" type="button" onClick={handleToggle}>
-            {showMore ? 'Show less' : 'Show more'}
+          <button className="toggle-button" type="button" onClick={handleDetailsToggle}>
+            {isDetailsVisible ? 'Hide details' : 'View details'}
           </button>
 
-          {showMore ? (
+          {isDetailsVisible ? (
             <p className="more-text">
               Ada is exploring React state, props, JSX, and hooks to complete a mini profile card assignment.
             </p>
